@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Diagnosis - Agri-Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/diagnosis.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="diagnosis-container">
+        <!-- Header -->
+        <div class="diagnosis-header">
+            <button class="back-btn" onclick="goBack()">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h1>Crop Health Diagnosis</h1>
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span class="material-icons">more_vert</span>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div id="menuDropdown" class="dropdown-menu">
+                <a href="/dashboard">
+                    <span class="material-icons">dashboard</span> Dashboard
+                </a>
+                <a href="/conversation">
+                    <span class="material-icons">chat</span> AI Assistant
+                </a>
+                <a href="#" onclick="viewHistory()">
+                    <span class="material-icons">history</span> Diagnosis History
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="diagnosis-content">
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea" onclick="triggerFileInput()">
+                    <input type="file" id="fileInput" accept="image/*" capture="environment" style="display: none;" onchange="handleImageUpload(event)">
+                    <span class="material-icons upload-icon">cloud_upload</span>
+                    <h3>Upload Crop Image</h3>
+                    <p>Take a photo or upload an image of your crop</p>
+                    <p class="upload-hint">Clear, well-lit photos work best</p>
+                    
+                    <div class="upload-buttons">
+                        <button class="camera-btn" onclick="event.stopPropagation(); openCamera()">
+                            <span class="material-icons">camera_alt</span>
+                            Take Photo
+                        </button>
+                        <button class="gallery-btn" onclick="event.stopPropagation(); openGallery()">
+                            <span class="material-icons">photo_library</span>
+                            Choose from Gallery
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Diagnoses -->
+                <div class="recent-diagnoses">
+                    <h3>Recent Diagnoses</h3>
+                    <div class="diagnosis-list" id="recentDiagnoses">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Section (hidden initially) -->
+            <div class="analysis-section" id="analysisSection" style="display: none;">
+                <!-- Image Preview -->
+                <div class="image-preview-container">
+                    <img id="previewImage" src="" alt="Crop preview" class="image-preview">
+                    <button class="change-image-btn" onclick="resetToUpload()">
+                        <span class="material-icons">edit</span>
+                    </button>
+                </div>
+
+                <!-- Analysis Status -->
+                <div class="analysis-status" id="analysisStatus">
+                    <div class="status-message" id="statusMessage">
+                        <span class="material-icons">analytics</span>
+                        <p>Analyzing your crop image...</p>
+                    </div>
+                    
+                    <!-- Loading Spinner -->
+                    <div class="loading-spinner" id="loadingSpinner">
+                        <div class="spinner"></div>
+                        <p>AI is diagnosing your crop</p>
+                    </div>
+                </div>
+
+                <!-- Diagnosis Results (shown after analysis) -->
+                <div class="diagnosis-results" id="diagnosisResults" style="display: none;">
+                    <!-- Confidence Score -->
+                    <div class="confidence-score">
+                        <div class="score-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <path class="circle" id="confidenceCircle"
+                                    stroke-dasharray="85, 100"
+                                    d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <text x="18" y="20.35" class="percentage" id="confidenceText">85%</text>
+                            </svg>
+                        </div>
+                        <div class="score-text">
+                            <h4>Diagnosis Confidence</h4>
+                            <p>Based on image analysis</p>
+                        </div>
+                    </div>
+
+                    <!-- Disease Info -->
+                    <div class="disease-card">
+                        <div class="disease-header">
+                            <span class="material-icons disease-icon">warning</span>
+                            <div>
+                                <h3 id="diseaseName">Early Blight</h3>
+                                <p class="disease-crop" id="cropName">Tomato</p>
+                            </div>
+                        </div>
+                        
+                        <div class="disease-details">
+                            <div class="detail-item">
+                                <span class="material-icons">info</span>
+                                <div>
+                                    <h4>Description</h4>
+                                    <p id="diseaseDescription">Fungal disease causing dark spots on leaves, reducing yield.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="material-icons">spa</span>
+                                <div>
+                                    <h4>Organic Treatment</h4>
+                                    <p id="organicTreatment">Apply neem oil spray every 7 days. Remove infected leaves.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="material-icons">science</span>
+                                <div>
+                                    <h4>Chemical Treatment</h4>
+                                    <p id="chemicalTreatment">Use copper-based fungicide. Follow manufacturer instructions.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <span class="material-icons">event</span>
+                                <div>
+                                    <h4>Prevention Tips</h4>
+                                    <p id="preventionTips">Ensure good air circulation, avoid overhead watering, rotate crops.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Products -->
+                    <div class="products-section">
+                        <h3>Recommended Products</h3>
+                        <div class="products-grid" id="recommendedProducts">
+                            <div class="product-item">
+                                <img src="/images/neem-oil.jpg" alt="Neem Oil">
+                                <div class="product-info">
+                                    <h4>Organic Neem Oil</h4>
+                                    <p class="price">$8.99</p>
+                                    <span class="verified">✓ Verified</span>
+                                </div>
+                                <button class="buy-btn" onclick="viewProduct('neem-oil')">View</button>
+                            </div>
+                            
+                            <div class="product-item">
+                                <img src="/images/copper-fungicide.jpg" alt="Copper Fungicide">
+                                <div class="product-info">
+                                    <h4>Copper Fungicide</h4>
+                                    <p class="price">$12.99</p>
+                                    <span class="verified">✓ Verified</span>
+                                </div>
+                                <button class="buy-btn" onclick="viewProduct('copper-fungicide')">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="ask-ai-btn" onclick="askAIAssistant()">
+                            <span class="material-icons">chat</span>
+                            Ask AI Assistant
+                        </button>
+                        <button class="save-diagnosis-btn" onclick="saveDiagnosis()">
+                            <span class="material-icons">bookmark</span>
+                            Save Diagnosis
+                        </button>
+                        <button class="new-diagnosis-btn" onclick="resetToUpload()">
+                            <span class="material-icons">add_a_photo</span>
+                            New Diagnosis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Camera Modal -->
+        <div id="cameraModal" class="camera-modal">
+            <div class="camera-modal-content">
+                <div class="camera-header">
+                    <h3>Take a Photo</h3>
+                    <button class="close-camera" onclick="closeCamera()">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+                <div class="camera-preview" id="cameraPreview">
+                    <video id="cameraStream" autoplay playsinline></video>
+                </div>
+                <div class="camera-controls">
+                    <button class="capture-btn" onclick="capturePhoto()">
+                        <span class="material-icons">camera</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/diagnosis.js"></script>
+</body>
+</html>

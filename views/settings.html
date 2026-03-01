@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Agri-Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/settings.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-menu">
+        <ul>
+            <li><a href="/welcome"><span class="material-icons">home</span> <i>Home</i></a></li>
+            <li><a href="/dashboard"><span class="material-icons">dashboard</span> <i>Dashboard</i></a></li>
+            <li><a href="/conversation"><span class="material-icons">chat</span> <i>AI</i></a></li>
+            <li><a href="/crop-diagnosis"><span class="material-icons">health_and_safety</span> <i>Diagnosis</i></a></li>
+            <li><a href="/marketplace"><span class="material-icons">store</span> <i>Marketplace</i></a></li>
+            <li><a href="/chat-history"><span class="material-icons">history</span> <i>History</i></a></li>
+            <li><a href="/settings"><span class="material-icons">settings</span> <i>Settings</i></a></li>
+            <li><a href="/verify"><span class="material-icons">qr_code_scanner</span> <i>Verify</i></a></li>
+        </ul>
+        <div class="theme-switcher-inline">
+            <span class="material-icons">light_mode</span>
+            <label>Dark Mode</label>
+            <input type="checkbox" class="theme-toggle" />
+        </div>
+    </nav>
+    <div class="settings-container">
+        <!-- Header -->
+        <div class="settings-header">
+            <button class="back-btn" onclick="goBack()">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h1>Settings & Profile</h1>
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span class="material-icons">more_vert</span>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div id="menuDropdown" class="dropdown-menu">
+                <a href="/dashboard">
+                    <span class="material-icons">dashboard</span> Dashboard
+                </a>
+                <a href="/marketplace">
+                    <span class="material-icons">store</span> Marketplace
+                </a>
+                <a href="/conversation">
+                    <span class="material-icons">chat</span> AI Assistant
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img id="profileImage" src="/images/default-avatar.jpg" alt="Profile" class="avatar-img">
+                    <button class="change-photo-btn" onclick="changePhoto()">
+                        <span class="material-icons">camera_alt</span>
+                    </button>
+                </div>
+                <div class="profile-info">
+                    <h2 id="displayName">John Farmer</h2>
+                    <p id="displayEmail">john.farmer@example.com</p>
+                    <p id="displayPhone">+254 712 345 678</p>
+                </div>
+            </div>
+            
+            <!-- theme switcher -->
+            <div class="theme-switcher" style="margin:20px 0; text-align:center;">
+                <label for="themeToggle">Dark Mode</label>
+                <input type="checkbox" id="themeToggle" />
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="totalCrops">12</span>
+                    <span class="stat-label">Active Crops</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="totalOrders">8</span>
+                    <span class="stat-label">Orders</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="diagnosisCount">23</span>
+                    <span class="stat-label">Diagnoses</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="chatCount">156</span>
+                    <span class="stat-label">Chats</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Navigation -->
+        <div class="settings-nav">
+            <button class="nav-btn active" onclick="showSettingsSection('account')" id="navAccount">
+                <span class="material-icons">person</span>
+                Account
+            </button>
+            <button class="nav-btn" onclick="showSettingsSection('farm')" id="navFarm">
+                <span class="material-icons">agriculture</span>
+                Farm Details
+            </button>
+            <button class="nav-btn" onclick="showSettingsSection('notifications')" id="navNotifications">
+                <span class="material-icons">notifications</span>
+                Notifications
+            </button>
+            <button class="nav-btn" onclick="showSettingsSection('language')" id="navLanguage">
+                <span class="material-icons">language</span>
+                Language
+            </button>
+            <button class="nav-btn" onclick="showSettingsSection('payment')" id="navPayment">
+                <span class="material-icons">payment</span>
+                Payment
+            </button>
+            <button class="nav-btn" onclick="showSettingsSection('privacy')" id="navPrivacy">
+                <span class="material-icons">security</span>
+                Privacy
+            </button>
+        </div>
+
+        <!-- Settings Content -->
+        <div class="settings-content">
+            <!-- Account Settings -->
+            <div class="settings-panel active" id="accountSettings">
+                <h3>Account Settings</h3>
+                
+                <form id="accountForm" onsubmit="saveAccountSettings(event)">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" value="John Farmer" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" value="john.farmer@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" value="+254712345678" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" value="Nairobi, Kenya" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Farm Address</label>
+                        <textarea id="address" rows="3">123 Farm Road, Kiambu County</textarea>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Changes</button>
+                </form>
+                
+                <div class="danger-zone">
+                    <h4>Danger Zone</h4>
+                    <button class="danger-btn" onclick="changePassword()">
+                        <span class="material-icons">lock</span>
+                        Change Password
+                    </button>
+                    <button class="danger-btn" onclick="deleteAccount()">
+                        <span class="material-icons">delete_forever</span>
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Farm Details -->
+            <div class="settings-panel" id="farmSettings">
+                <h3>Farm Details</h3>
+                
+                <form id="farmForm" onsubmit="saveFarmDetails(event)">
+                    <div class="form-group">
+                        <label for="farmName">Farm Name</label>
+                        <input type="text" id="farmName" value="Green Valley Farm" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="farmSize">Farm Size (acres)</label>
+                            <input type="number" id="farmSize" value="5.5" step="0.1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="soilType">Primary Soil Type</label>
+                            <select id="soilType">
+                                <option value="loamy" selected>Loamy</option>
+                                <option value="sandy">Sandy</option>
+                                <option value="clay">Clay</option>
+                                <option value="silt">Silt</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Main Crops</label>
+                        <div class="crop-tags" id="cropTags">
+                            <span class="crop-tag">Tomatoes <span class="remove" onclick="removeCrop('Tomatoes')">×</span></span>
+                            <span class="crop-tag">Maize <span class="remove" onclick="removeCrop('Maize')">×</span></span>
+                            <span class="crop-tag">Beans <span class="remove" onclick="removeCrop('Beans')">×</span></span>
+                        </div>
+                        <div class="add-crop">
+                            <input type="text" id="newCrop" placeholder="Add a crop">
+                            <button type="button" onclick="addCrop()">Add</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="waterSource">Water Source</label>
+                        <select id="waterSource">
+                            <option value="rainfed" selected>Rainfed</option>
+                            <option value="well">Well</option>
+                            <option value="river">River</option>
+                            <option value="irrigation">Irrigation System</option>
+                            <option value="borehole">Borehole</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="equipment">Farm Equipment</label>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" value="tractor" checked> Tractor
+                            </label>
+                            <label>
+                                <input type="checkbox" value="irrigation" checked> Irrigation System
+                            </label>
+                            <label>
+                                <input type="checkbox" value="greenhouse"> Greenhouse
+                            </label>
+                            <label>
+                                <input type="checkbox" value="storage"> Storage Facility
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Farm Details</button>
+                </form>
+            </div>
+
+            <!-- Notification Settings -->
+            <div class="settings-panel" id="notificationSettings">
+                <h3>Notification Preferences</h3>
+                
+                <form id="notificationForm" onsubmit="saveNotificationSettings(event)">
+                    <div class="notification-group">
+                        <h4>Crop Reminders</h4>
+                        <label class="switch-label">
+                            <span>Watering reminders</span>
+                            <div class="switch">
+                                <input type="checkbox" id="waterReminders" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>Fertilizer schedule</span>
+                            <div class="switch">
+                                <input type="checkbox" id="fertilizerReminders" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>Pest control alerts</span>
+                            <div class="switch">
+                                <input type="checkbox" id="pestAlerts" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>Harvest reminders</span>
+                            <div class="switch">
+                                <input type="checkbox" id="harvestReminders" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-group">
+                        <h4>Weather Alerts</h4>
+                        <label class="switch-label">
+                            <span>Severe weather warnings</span>
+                            <div class="switch">
+                                <input type="checkbox" id="weatherWarnings" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>Daily forecast</span>
+                            <div class="switch">
+                                <input type="checkbox" id="dailyForecast" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>Rainfall predictions</span>
+                            <div class="switch">
+                                <input type="checkbox" id="rainfallAlerts" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-group">
+                        <h4>Marketplace Updates</h4>
+                        <label class="switch-label">
+                            <span>Price alerts for your crops</span>
+                            <div class="switch">
+                                <input type="checkbox" id="priceAlerts" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>New product arrivals</span>
+                            <div class="switch">
+                                <input type="checkbox" id="newProducts">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>Deals and discounts</span>
+                            <div class="switch">
+                                <input type="checkbox" id="dealAlerts" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="notification-group">
+                        <h4>App Notifications</h4>
+                        <label class="switch-label">
+                            <span>Push notifications</span>
+                            <div class="switch">
+                                <input type="checkbox" id="pushNotifications" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>Email notifications</span>
+                            <div class="switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <label class="switch-label">
+                            <span>SMS notifications</span>
+                            <div class="switch">
+                                <input type="checkbox" id="smsNotifications">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Preferences</button>
+                </form>
+            </div>
+
+            <!-- Language Settings -->
+            <div class="settings-panel" id="languageSettings">
+                <h3>Language & Region</h3>
+                
+                <form id="languageForm" onsubmit="saveLanguageSettings(event)">
+                    <div class="form-group">
+                        <label for="appLanguage">App Language</label>
+                        <select id="appLanguage">
+                            <option value="en" selected>English</option>
+                            <option value="sw">Kiswahili</option>
+                            <option value="yo">Yorùbá</option>
+                            <option value="ha">Hausa</option>
+                            <option value="am">አማርኛ</option>
+                            <option value="zu">isiZulu</option>
+                            <option value="rw">Kinyarwanda</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="voiceLanguage">Voice Assistant Language</label>
+                        <select id="voiceLanguage">
+                            <option value="en" selected>English</option>
+                            <option value="sw">Kiswahili</option>
+                            <option value="yo">Yorùbá</option>
+                            <option value="ha">Hausa</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="region">Region</label>
+                        <select id="region">
+                            <option value="ke" selected>Kenya</option>
+                            <option value="tz">Tanzania</option>
+                            <option value="ug">Uganda</option>
+                            <option value="rw">Rwanda</option>
+                            <option value="ng">Nigeria</option>
+                            <option value="gh">Ghana</option>
+                            <option value="za">South Africa</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timezone">Time Zone</label>
+                        <select id="timezone">
+                            <option value="eat" selected>East Africa Time (UTC+3)</option>
+                            <option value="cat">Central Africa Time (UTC+2)</option>
+                            <option value="wat">West Africa Time (UTC+1)</option>
+                            <option value="sast">South Africa Standard Time (UTC+2)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dateFormat">Date Format</label>
+                        <select id="dateFormat">
+                            <option value="dd/mm/yyyy" selected>DD/MM/YYYY</option>
+                            <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                            <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="currency">Currency</label>
+                        <select id="currency">
+                            <option value="kes" selected>KES - Kenyan Shilling</option>
+                            <option value="tzs">TZS - Tanzanian Shilling</option>
+                            <option value="ugx">UGX - Ugandan Shilling</option>
+                            <option value="rwf">RWF - Rwandan Franc</option>
+                            <option value="ngn">NGN - Nigerian Naira</option>
+                            <option value="ghs">GHS - Ghanaian Cedi</option>
+                            <option value="zar">ZAR - South African Rand</option>
+                            <option value="usd">USD - US Dollar</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Language Settings</button>
+                </form>
+            </div>
+
+            <!-- Payment Settings -->
+            <div class="settings-panel" id="paymentSettings">
+                <h3>Payment Methods</h3>
+                
+                <div class="saved-cards">
+                    <h4>Saved Payment Methods</h4>
+                    
+                    <div class="payment-card">
+                        <span class="material-icons card-icon">credit_card</span>
+                        <div class="card-details">
+                            <p class="card-number">•••• •••• •••• 4242</p>
+                            <p class="card-expiry">Expires 12/25</p>
+                        </div>
+                        <span class="card-default">Default</span>
+                        <button class="card-actions" onclick="editCard(1)">⋮</button>
+                    </div>
+                    
+                    <div class="payment-card">
+                        <span class="material-icons card-icon">smartphone</span>
+                        <div class="card-details">
+                            <p class="card-number">M-PESA • +254 712 345 678</p>
+                            <p class="card-expiry">Verified</p>
+                        </div>
+                        <button class="card-actions" onclick="editCard(2)">⋮</button>
+                    </div>
+                    
+                    <button class="add-payment-btn" onclick="addPaymentMethod()">
+                        <span class="material-icons">add</span>
+                        Add Payment Method
+                    </button>
+                </div>
+                
+                <div class="transaction-history">
+                    <h4>Recent Transactions</h4>
+                    
+                    <div class="transaction-item">
+                        <span class="material-icons transaction-icon">shopping_cart</span>
+                        <div class="transaction-details">
+                            <p class="transaction-desc">Purchase: Tomato Seeds</p>
+                            <p class="transaction-date">Today, 10:30 AM</p>
+                        </div>
+                        <span class="transaction-amount">-$15.99</span>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <span class="material-icons transaction-icon">verified</span>
+                        <div class="transaction-details">
+                            <p class="transaction-desc">Verification Fee</p>
+                            <p class="transaction-date">Yesterday, 2:15 PM</p>
+                        </div>
+                        <span class="transaction-amount">-$2.00</span>
+                    </div>
+                    
+                    <div class="transaction-item">
+                        <span class="material-icons transaction-icon">sell</span>
+                        <div class="transaction-details">
+                            <p class="transaction-desc">Sale: Tomatoes</p>
+                            <p class="transaction-date">3 days ago</p>
+                        </div>
+                        <span class="transaction-amount positive">+$45.50</span>
+                    </div>
+                    
+                    <button class="view-all-btn" onclick="viewAllTransactions()">
+                        View All Transactions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Privacy Settings -->
+            <div class="settings-panel" id="privacySettings">
+                <h3>Privacy & Security</h3>
+                
+                <form id="privacyForm" onsubmit="savePrivacySettings(event)">
+                    <div class="privacy-group">
+                        <h4>Data Sharing</h4>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="dataSharing" value="all" checked>
+                            <div>
+                                <strong>Share all data</strong>
+                                <p>Share farm data to improve AI recommendations</p>
+                            </div>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="dataSharing" value="anonymous">
+                            <div>
+                                <strong>Share anonymous data only</strong>
+                                <p>Share data without personal information</p>
+                            </div>
+                        </label>
+                        
+                        <label class="radio-label">
+                            <input type="radio" name="dataSharing" value="none">
+                            <div>
+                                <strong>Do not share my data</strong>
+                                <p>Keep all data private</p>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="privacy-group">
+                        <h4>Two-Factor Authentication</h4>
+                        
+                        <label class="switch-label">
+                            <span>Enable 2FA</span>
+                            <div class="switch">
+                                <input type="checkbox" id="enable2FA">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        
+                        <p class="help-text">Add an extra layer of security to your account</p>
+                    </div>
+                    
+                    <div class="privacy-group">
+                        <h4>Login History</h4>
+                        
+                        <div class="login-history">
+                            <div class="login-item">
+                                <span class="material-icons">computer</span>
+                                <div>
+                                    <p>Chrome on Windows • Nairobi, Kenya</p>
+                                    <p class="login-time">Today, 9:15 AM</p>
+                                </div>
+                                <span class="current-badge">Current</span>
+                            </div>
+                            
+                            <div class="login-item">
+                                <span class="material-icons">phone_android</span>
+                                <div>
+                                    <p>Mobile App • Nairobi, Kenya</p>
+                                    <p class="login-time">Yesterday, 6:30 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="secondary-btn" onclick="viewAllLogins()">
+                            View All Login History
+                        </button>
+                    </div>
+                    
+                    <div class="privacy-group">
+                        <h4>Download Your Data</h4>
+                        <p class="help-text">Get a copy of all your farm data and activity</p>
+                        <button class="secondary-btn" onclick="downloadData()">
+                            <span class="material-icons">download</span>
+                            Request Data Download
+                        </button>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Privacy Settings</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- App Info -->
+        <div class="app-info">
+            <div class="info-item">
+                <span class="material-icons">info</span>
+                <span>Version 1.0.0</span>
+            </div>
+            <div class="info-item">
+                <span class="material-icons">update</span>
+                <span>Last updated: Today</span>
+            </div>
+            <a href="#" class="info-link" onclick="showTerms()">Terms of Service</a>
+            <a href="#" class="info-link" onclick="showPrivacy()">Privacy Policy</a>
+            <a href="#" class="info-link" onclick="showHelp()">Help & Support</a>
+        </div>
+
+        <!-- Change Password Modal -->
+        <div id="passwordModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closePasswordModal()">&times;</span>
+                <h2>Change Password</h2>
+                
+                <form id="passwordForm" onsubmit="updatePassword(event)">
+                    <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" required>
+                    </div>
+                    
+                    <div class="password-requirements">
+                        <p>Password must contain:</p>
+                        <ul>
+                            <li id="req-length">At least 8 characters</li>
+                            <li id="req-uppercase">One uppercase letter</li>
+                            <li id="req-number">One number</li>
+                            <li id="req-special">One special character</li>
+                        </ul>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Update Password</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Payment Method Modal -->
+        <div id="paymentModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closePaymentModal()">&times;</span>
+                <h2>Add Payment Method</h2>
+                
+                <div class="payment-options">
+                    <button class="payment-option" onclick="selectPaymentMethod('card')">
+                        <span class="material-icons">credit_card</span>
+                        <span>Credit/Debit Card</span>
+                    </button>
+                    
+                    <button class="payment-option" onclick="selectPaymentMethod('mpesa')">
+                        <span class="material-icons">smartphone</span>
+                        <span>M-PESA</span>
+                    </button>
+                    
+                    <button class="payment-option" onclick="selectPaymentMethod('bank')">
+                        <span class="material-icons">account_balance</span>
+                        <span>Bank Transfer</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script src="/js/settings.js"></script>
+</body>
+</html>

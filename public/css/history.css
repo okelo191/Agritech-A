@@ -1,0 +1,429 @@
+.history-container {
+    min-height: 100vh;
+    background: var(--bg-color);
+    transition: background 0.3s;
+}
+
+.history-header {
+    background: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.history-tabs {
+    display: flex;
+    background: white;
+    padding: 10px;
+    gap: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    border: none;
+    background: none;
+    border-radius: 10px;
+    color: #666;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: #4CAF50;
+    color: white;
+}
+
+.history-content {
+    display: none;
+    padding: 15px;
+}
+
+.history-content.active {
+    display: block;
+}
+
+/* Selection Toolbar */
+.selection-toolbar {
+    display: none;
+    background: white;
+    padding: 12px 15px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    align-items: center;
+    justify-content: space-between;
+}
+
+.selection-toolbar.show {
+    display: flex;
+}
+
+.selection-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.select-all, .delete-selected {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.select-all {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.delete-selected {
+    background: #f44336;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Chat History List */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-item {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.chat-item:hover {
+    background: #f9f9f9;
+}
+
+.chat-item.selected {
+    background: #e8f5e8;
+    border-left: 4px solid #4CAF50;
+}
+
+.chat-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #4CAF50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.chat-info {
+    flex: 1;
+}
+
+.chat-title {
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.chat-preview {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.chat-time {
+    color: #999;
+    font-size: 11px;
+}
+
+.chat-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #4CAF50;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.chat-checkbox.checked {
+    background: #4CAF50;
+    position: relative;
+}
+
+.chat-checkbox.checked::after {
+    content: "✓";
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+}
+
+/* Diagnosis Grid */
+.history-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+
+.diagnosis-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    cursor: pointer;
+    position: relative;
+}
+
+.diagnosis-card.selected {
+    border: 2px solid #4CAF50;
+}
+
+.diagnosis-image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;}
+
+/* dark theme overrides */
+body.dark-theme .history-header,
+body.dark-theme .history-tabs,
+body.dark-theme .selection-toolbar,
+body.dark-theme .chat-item,
+body.dark-theme .diagnosis-card {
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+body.dark-theme .chat-item:hover,
+body.dark-theme .nav-item:hover {
+    background: var(--hover-bg);
+}
+
+body.dark-theme .tab-btn {
+    color: var(--text-color);
+}
+body.dark-theme .tab-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+    margin-bottom: 10px;
+}
+
+.diagnosis-title {
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.diagnosis-crop {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.diagnosis-date {
+    color: #999;
+    font-size: 11px;
+}
+
+.diagnosis-checkbox {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #4CAF50;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+}
+
+.diagnosis-checkbox.checked {
+    background: #4CAF50;
+}
+
+.diagnosis-checkbox.checked::after {
+    content: "✓";
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+}
+
+/* Scan Items */
+.scan-item {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.scan-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.scan-info {
+    flex: 1;
+}
+
+.scan-product {
+    color: #333;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.scan-code {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.scan-result {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+.result-verified {
+    background: #e8f5e8;
+    color: #4CAF50;
+}
+
+.result-fake {
+    background: #ffebee;
+    color: #f44336;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.chat-modal {
+    max-width: 600px;
+}
+
+.warning-icon {
+    font-size: 60px;
+    color: #f44336;
+    display: block;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cancel-btn, .confirm-delete-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.confirm-delete-btn {
+    background: #f44336;
+    color: white;
+}
+
+/* Chat Messages in Modal */
+.chat-messages-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.chat-message-item {
+    margin-bottom: 15px;
+}
+
+.message-user {
+    text-align: right;
+}
+
+.message-ai {
+    text-align: left;
+}
+
+.message-bubble {
+    display: inline-block;
+    padding: 12px 16px;
+    border-radius: 18px;
+    max-width: 80%;
+}
+
+.message-user .message-bubble {
+    background: #4CAF50;
+    color: white;
+}
+
+.message-ai .message-bubble {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.message-time-small {
+    font-size: 10px;
+    color: #999;
+    margin-top: 3px;
+}

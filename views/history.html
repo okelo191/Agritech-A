@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Agri-Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/history.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-menu">
+        <ul>
+            <li><a href="/welcome"><span class="material-icons">home</span> <i>Home</i></a></li>
+            <li><a href="/dashboard"><span class="material-icons">dashboard</span> <i>Dashboard</i></a></li>
+            <li><a href="/conversation"><span class="material-icons">chat</span> <i>AI</i></a></li>
+            <li><a href="/crop-diagnosis"><span class="material-icons">health_and_safety</span> <i>Diagnosis</i></a></li>
+            <li><a href="/marketplace"><span class="material-icons">store</span> <i>Marketplace</i></a></li>
+            <li><a href="/chat-history"><span class="material-icons">history</span> <i>History</i></a></li>
+            <li><a href="/settings"><span class="material-icons">settings</span> <i>Settings</i></a></li>
+            <li><a href="/verify"><span class="material-icons">qr_code_scanner</span> <i>Verify</i></a></li>
+        </ul>
+        <div class="theme-switcher-inline">
+            <span class="material-icons">light_mode</span>
+            <label>Dark Mode</label>
+            <input type="checkbox" class="theme-toggle" />
+        </div>
+    </nav>
+    <div class="history-container">
+        <!-- Header -->
+        <div class="history-header">
+            <button class="back-btn" onclick="goBack()">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h1>History</h1>
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span class="material-icons">more_vert</span>
+            </button>
+        </div>
+
+        <!-- History Tabs -->
+        <div class="history-tabs">
+            <button class="tab-btn active" onclick="switchHistoryTab('chats')">
+                <span class="material-icons">chat</span>
+                Chats
+            </button>
+            <button class="tab-btn" onclick="switchHistoryTab('diagnoses')">
+                <span class="material-icons">health_and_safety</span>
+                Diagnoses
+            </button>
+            <button class="tab-btn" onclick="switchHistoryTab('scans')">
+                <span class="material-icons">qr_code_scanner</span>
+                Product Scans
+            </button>
+        </div>
+
+        <!-- Selection Toolbar -->
+        <div class="selection-toolbar" id="selectionToolbar">
+            <span id="selectedCount">0 selected</span>
+            <div class="selection-actions">
+                <button class="select-all" onclick="selectAll()">Select All</button>
+                <button class="delete-selected" onclick="deleteSelected()">
+                    <span class="material-icons">delete</span>
+                    Delete
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat History -->
+        <div class="history-content active" id="chatHistory">
+            <div class="history-list" id="chatList"></div>
+        </div>
+
+        <!-- Diagnosis History -->
+        <div class="history-content" id="diagnosisHistory">
+            <div class="history-grid" id="diagnosisList"></div>
+        </div>
+
+        <!-- Scan History -->
+        <div class="history-content" id="scanHistory">
+            <div class="history-list" id="scanList"></div>
+        </div>
+
+        <!-- Delete Confirmation Modal -->
+        <div id="deleteModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeDeleteModal()">&times;</span>
+                <span class="material-icons warning-icon">warning</span>
+                <h2>Delete History Items</h2>
+                <p id="deleteMessage">Are you sure you want to delete selected items?</p>
+                <div class="modal-actions">
+                    <button class="cancel-btn" onclick="closeDeleteModal()">Cancel</button>
+                    <button class="confirm-delete-btn" onclick="confirmDelete()">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Details Modal -->
+        <div id="chatModal" class="modal">
+            <div class="modal-content chat-modal">
+                <span class="close-modal" onclick="closeChatModal()">&times;</span>
+                <div id="chatDetails"></div>
+            </div>
+        </div>
+
+        <!-- Diagnosis Details Modal -->
+        <div id="diagnosisModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeDiagnosisModal()">&times;</span>
+                <div id="diagnosisDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script src="/js/history.js"></script>
+</body>
+</html>

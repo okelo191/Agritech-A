@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Agri-Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/theme.js"></script>
+</head>
+<body>
+    <nav class="main-menu">
+        <ul>
+            <li><a href="/welcome"><span class="material-icons">home</span> <i>Home</i></a></li>
+            <li><a href="/dashboard"><span class="material-icons">dashboard</span> <i>Dashboard</i></a></li>
+            <li><a href="/conversation"><span class="material-icons">chat</span> <i>AI</i></a></li>
+            <li><a href="/crop-diagnosis"><span class="material-icons">health_and_safety</span> <i>Diagnosis</i></a></li>
+            <li><a href="/marketplace"><span class="material-icons">store</span> <i>Marketplace</i></a></li>
+            <li><a href="/chat-history"><span class="material-icons">history</span> <i>History</i></a></li>
+            <li><a href="/settings"><span class="material-icons">settings</span> <i>Settings</i></a></li>
+            <li><a href="/verify"><span class="material-icons">qr_code_scanner</span> <i>Verify</i></a></li>
+        </ul>
+        <div class="theme-switcher-inline">
+            <span class="material-icons">light_mode</span>
+            <label>Dark Mode</label>
+            <input type="checkbox" class="theme-toggle" />
+        </div>
+    </nav>
+    <div class="dashboard-container">
+        <!-- Side Navigation -->
+        <nav class="side-nav">
+            <div class="nav-header">
+                <img src="/images/logo.png" alt="Agri-Assistant" class="nav-logo">
+                <h3>Agri-Assistant</h3>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="/dashboard">
+                        <span class="material-icons">dashboard</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/conversation">
+                        <span class="material-icons">chat</span>
+                        <span>AI Assistant</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="navigateTo('crop-plan')">
+                        <span class="material-icons">agriculture</span>
+                        <span>Crop Plans</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="navigateTo('diagnosis')">
+                        <span class="material-icons">health_and_safety</span>
+                        <span>Crop Diagnosis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="navigateTo('marketplace')">
+                        <span class="material-icons">store</span>
+                        <span>Marketplace</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="navigateTo('history')">
+                        <span class="material-icons">history</span>
+                        <span>Chat History</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" onclick="navigateTo('settings')">
+                        <span class="material-icons">settings</span>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-footer">
+                <div class="user-info">
+                    <span class="material-icons">account_circle</span>
+                    <div>
+                        <p class="user-name">John Farmer</p>
+                        <p class="farm-location">Nairobi, Kenya</p>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <span class="material-icons">logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="welcome-section">
+                    <h1>My Farm Dashboard</h1>
+                    <p class="date-display" id="currentDate"></p>
+                </div>
+                
+                <div class="top-bar-actions">
+                    <div class="weather-widget">
+                        <span class="material-icons">wb_sunny</span>
+                        <span id="weatherTemp">28°C</span>
+                        <span>Nairobi</span>
+                    </div>
+                    
+                    <div class="notification-badge">
+                        <span class="material-icons">notifications</span>
+                        <span class="badge">3</span>
+                    </div>
+                    
+                    <button class="new-plan-btn" onclick="startNewPlan()">
+                        <span class="material-icons">add</span>
+                        New Crop Plan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Crop Plan Section -->
+            <div class="active-crop-section">
+                <div class="section-header">
+                    <h2>My Tomato Plan</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                        <span class="progress-text">40% Complete</span>
+                    </div>
+                </div>
+
+                <div class="crop-timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Soil Preparation</h4>
+                            <p>Completed - Added compost</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Planting</h4>
+                            <p>Completed - 500 seedlings</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item active">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Vegetative Growth</h4>
+                            <p>Week 3-4 - Currently in progress</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Flowering</h4>
+                            <p>Expected in 2 weeks</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Fruiting</h4>
+                            <p>Expected in 4 weeks</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h4>Harvest</h4>
+                            <p>Expected in 8 weeks</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="action-cards-grid">
+                <div class="action-card urgent">
+                    <div class="card-icon">
+                        <span class="material-icons">opacity</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Water needs (evening)</h3>
+                        <p>Tomatoes need watering today at 6 PM</p>
+                        <div class="card-footer">
+                            <span class="priority urgent">⚠️ Urgent</span>
+                            <button class="action-btn" onclick="markComplete('water')">Mark Done</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-card warning">
+                    <div class="card-icon">
+                        <span class="material-icons">bug_report</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Check for aphids</h3>
+                        <p>Inspect tomato plants for aphids</p>
+                        <div class="card-footer">
+                            <span class="priority warning">🔍 Check Today</span>
+                            <button class="action-btn" onclick="startDiagnosis()">Inspect Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-card">
+                    <div class="card-icon">
+                        <span class="material-icons">grass</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Apply mulch</h3>
+                        <p>Add organic mulch around tomato plants</p>
+                        <div class="card-footer">
+                            <span class="priority">📅 This Week</span>
+                            <button class="action-btn" onclick="markComplete('mulch')">Mark Done</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-card">
+                    <div class="card-icon">
+                        <span class="material-icons">science</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Fertilizer Application</h3>
+                        <p>Apply nitrogen-rich fertilizer</p>
+                        <div class="card-footer">
+                            <span class="priority">📅 In 3 days</span>
+                            <button class="action-btn" onclick="setReminder('fertilizer')">Remind Me</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <h3>Growth Progress</h3>
+                    <canvas id="growthChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Weather Forecast</h3>
+                    <canvas id="weatherChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Marketplace Preview -->
+            <div class="marketplace-preview">
+                <div class="section-header">
+                    <h2>Verified Inputs Near You</h2>
+                    <a href="#" onclick="navigateTo('marketplace')">View All →</a>
+                </div>
+                
+                <div class="products-grid">
+                    <div class="product-card">
+                        <img src="/images/fertilizer.jpg" alt="Fertilizer">
+                        <div class="product-info">
+                            <h4>Organic Fertilizer</h4>
+                            <p class="price">$3.00/kg</p>
+                            <div class="product-footer">
+                                <span class="verified">✓ Verified</span>
+                                <span class="seller">Farmers' Coop</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="/images/seeds.jpg" alt="Seeds">
+                        <div class="product-info">
+                            <h4>Tomato Seeds (Hybrid)</h4>
+                            <p class="price">$2.00/pack</p>
+                            <div class="product-footer">
+                                <span class="verified">✓ Verified</span>
+                                <span class="seller">AgroShop</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <img src="/images/pesticide.jpg" alt="Pesticide">
+                        <div class="product-info">
+                            <h4>Neem Oil Spray</h4>
+                            <p class="price">$5.00/bottle</p>
+                            <div class="product-footer">
+                                <span class="verified">✓ Verified</span>
+                                <span class="seller">Organic Solutions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Crop Plan Modal -->
+    <div id="newPlanModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2>Create New Crop Plan</h2>
+            
+            <form id="cropPlanForm" onsubmit="createCropPlan(event)">
+                <div class="form-group">
+                    <label for="cropType">Crop Type</label>
+                    <select id="cropType" required>
+                        <option value="">Select crop</option>
+                        <option value="tomato">Tomatoes</option>
+                        <option value="maize">Maize</option>
+                        <option value="beans">Beans</option>
+                        <option value="cassava">Cassava</option>
+                        <option value="cabbage">Cabbage</option>
+                        <option value="kale">Kale (Sukuma Wiki)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Farm Location</label>
+                    <input type="text" id="location" placeholder="e.g., Nairobi, Kenya" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="farmSize">Farm Size (acres)</label>
+                        <input type="number" id="farmSize" step="0.1" min="0.1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="season">Planting Season</label>
+                        <select id="season" required>
+                            <option value="">Select</option>
+                            <option value="long-rains">Long Rains (March-May)</option>
+                            <option value="short-rains">Short Rains (October-December)</option>
+                            <option value="dry">Dry Season (Irrigation)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="soilType">Soil Type</label>
+                    <select id="soilType" required>
+                        <option value="">Select soil type</option>
+                        <option value="loamy">Loamy (Best for most crops)</option>
+                        <option value="sandy">Sandy</option>
+                        <option value="clay">Clay</option>
+                        <option value="silt">Silt</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">Generate AI Crop Plan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - Agri-Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/marketplace.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="marketplace-container">
+        <!-- Header -->
+        <div class="marketplace-header">
+            <button class="back-btn" onclick="goBack()">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h1>Agri-Marketplace</h1>
+            <div class="header-actions">
+                <button class="cart-btn" onclick="viewCart()">
+                    <span class="material-icons">shopping_cart</span>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="menu-btn" onclick="toggleMenu()">
+                    <span class="material-icons">more_vert</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu -->
+        <div id="menuDropdown" class="dropdown-menu">
+            <a href="/dashboard">
+                <span class="material-icons">dashboard</span> Dashboard
+            </a>
+            <a href="/verify">
+                <span class="material-icons">qr_code_scanner</span> Verify Product
+            </a>
+            <a href="/history">
+                <span class="material-icons">history</span> History
+            </a>
+            <a href="/settings">
+                <span class="material-icons">settings</span> Settings
+            </a>
+        </div>
+
+        <!-- Marketplace Tabs -->
+        <div class="marketplace-tabs">
+            <button class="tab-btn active" onclick="switchTab('buy')" id="tabBuy">
+                <span class="material-icons">shopping_bag</span>
+                Buy Inputs
+            </button>
+            <button class="tab-btn" onclick="switchTab('sell')" id="tabSell">
+                <span class="material-icons">sell</span>
+                Sell Produce
+            </button>
+            <button class="tab-btn" onclick="switchTab('suppliers')" id="tabSuppliers">
+                <span class="material-icons">store</span>
+                Suppliers
+            </button>
+        </div>
+
+        <!-- BUY Tab -->
+        <div class="tab-content active" id="buyContent">
+            <!-- Location Bar -->
+            <div class="location-bar">
+                <span class="material-icons">my_location</span>
+                <span id="userLocation">Nairobi, Kenya</span>
+                <button class="change-location" onclick="changeLocation()">Change</button>
+            </div>
+
+            <!-- Search -->
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" id="searchInput" placeholder="Search for seeds, fertilizers..." onkeyup="searchProducts()">
+            </div>
+
+            <!-- Categories -->
+            <div class="categories-section">
+                <h3>Categories</h3>
+                <div class="categories-list">
+                    <div class="category-item active" onclick="filterCategory('all')">
+                        <span class="material-icons">apps</span>
+                        <span>All</span>
+                    </div>
+                    <div class="category-item" onclick="filterCategory('seeds')">
+                        <span class="material-icons">grass</span>
+                        <span>Seeds</span>
+                    </div>
+                    <div class="category-item" onclick="filterCategory('fertilizers')">
+                        <span class="material-icons">science</span>
+                        <span>Fertilizers</span>
+                    </div>
+                    <div class="category-item" onclick="filterCategory('pesticides')">
+                        <span class="material-icons">bug_report</span>
+                        <span>Pesticides</span>
+                    </div>
+                    <div class="category-item" onclick="filterCategory('tools')">
+                        <span class="material-icons">construction</span>
+                        <span>Tools</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nearby Suppliers -->
+            <div class="section">
+                <h3>📍 Verified Suppliers Near You</h3>
+                <div id="nearbySuppliers" class="suppliers-list"></div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="section">
+                <div class="section-header">
+                    <h3>Available Products</h3>
+                    <select id="sortBy" onchange="sortProducts()">
+                        <option value="default">Recommended</option>
+                        <option value="priceLow">Price: Low to High</option>
+                        <option value="priceHigh">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+                <div id="productsGrid" class="products-grid"></div>
+            </div>
+        </div>
+
+        <!-- SELL Tab -->
+        <div class="tab-content" id="sellContent">
+            <div class="sell-header">
+                <h2>Sell Your Harvest</h2>
+                <p>Connect with buyers and get the best prices</p>
+            </div>
+
+            <!-- Post Harvest Form -->
+            <div class="form-card">
+                <h3>Post Your Produce</h3>
+                <form id="sellForm" onsubmit="postHarvest(event)">
+                    <div class="form-group">
+                        <label>Crop Type</label>
+                        <select id="cropType" required>
+                            <option value="">Select crop</option>
+                            <option value="Tomatoes">Tomatoes</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Beans">Beans</option>
+                            <option value="Cassava">Cassava</option>
+                            <option value="Kale">Kale (Sukuma Wiki)</option>
+                            <option value="Cabbage">Cabbage</option>
+                            <option value="Onions">Onions</option>
+                            <option value="Potatoes">Potatoes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Quantity (kg)</label>
+                            <input type="number" id="quantity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price per kg (KES)</label>
+                            <input type="number" id="price" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="sellLocation" placeholder="e.g., Nairobi" value="Nairobi" required>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Post to Marketplace</button>
+                </form>
+            </div>
+
+            <!-- Current Listings -->
+            <div class="section">
+                <h3>Your Current Listings</h3>
+                <div id="userListings" class="listings-list"></div>
+            </div>
+
+            <!-- Interested Buyers -->
+            <div class="section">
+                <h3>🛒 Buyers Near You</h3>
+                <div id="nearbyBuyers" class="buyers-list"></div>
+            </div>
+        </div>
+
+        <!-- SUPPLIERS Tab -->
+        <div class="tab-content" id="suppliersContent">
+            <div class="suppliers-header">
+                <h2>Verified Suppliers</h2>
+                <p>All suppliers are verified for authenticity</p>
+            </div>
+
+            <!-- Supplier Filters -->
+            <div class="filter-chips">
+                <button class="chip active" onclick="filterSuppliers('all')">All</button>
+                <button class="chip" onclick="filterSuppliers('seeds')">Seeds</button>
+                <button class="chip" onclick="filterSuppliers('fertilizers')">Fertilizers</button>
+                <button class="chip" onclick="filterSuppliers('pesticides')">Pesticides</button>
+                <button class="chip" onclick="filterSuppliers('tools')">Tools</button>
+            </div>
+
+            <!-- Suppliers Grid -->
+            <div id="suppliersGrid" class="suppliers-grid"></div>
+        </div>
+
+        <!-- Supplier Details Modal -->
+        <div id="supplierModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeSupplierModal()">&times;</span>
+                <div id="supplierDetails"></div>
+                <div class="modal-actions">
+                    <button class="action-btn primary" onclick="visitSupplierWebsite()">
+                        <span class="material-icons">language</span>
+                        Visit Website
+                    </button>
+                    <button class="action-btn secondary" onclick="callSupplier()">
+                        <span class="material-icons">call</span>
+                        Call
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Modal -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeProductModal()">&times;</span>
+                <div id="productDetails"></div>
+                <button class="action-btn primary" onclick="addToCartFromModal()">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/marketplace.js"></script>
+</body>
+</html>

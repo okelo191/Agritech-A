@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Verification - Agri-Assistant</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/verify.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://unpkg.com/html5-qrcode/minified/html5-qrcode.min.js"></script>
+</head>
+<body>
+    <nav class="main-menu">
+        <ul>
+            <li><a href="/welcome"><span class="material-icons">home</span> <i>Home</i></a></li>
+            <li><a href="/dashboard"><span class="material-icons">dashboard</span> <i>Dashboard</i></a></li>
+            <li><a href="/conversation"><span class="material-icons">chat</span> <i>AI</i></a></li>
+            <li><a href="/crop-diagnosis"><span class="material-icons">health_and_safety</span> <i>Diagnosis</i></a></li>
+            <li><a href="/marketplace"><span class="material-icons">store</span> <i>Marketplace</i></a></li>
+            <li><a href="/chat-history"><span class="material-icons">history</span> <i>History</i></a></li>
+            <li><a href="/settings"><span class="material-icons">settings</span> <i>Settings</i></a></li>
+            <li><a href="/verify"><span class="material-icons">qr_code_scanner</span> <i>Verify</i></a></li>
+        </ul>
+        <div class="theme-switcher-inline">
+            <span class="material-icons">light_mode</span>
+            <label>Dark Mode</label>
+            <input type="checkbox" class="theme-toggle" />
+        </div>
+    </nav>
+    <div class="verify-container">
+        <!-- Header -->
+        <div class="verify-header">
+            <button class="back-btn" onclick="goBack()">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h1>Product Verification</h1>
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span class="material-icons">more_vert</span>
+            </button>
+            
+            <!-- Dropdown Menu -->
+            <div id="menuDropdown" class="dropdown-menu">
+                <a href="/dashboard">
+                    <span class="material-icons">dashboard</span> Dashboard
+                </a>
+                <a href="/marketplace">
+                    <span class="material-icons">store</span> Marketplace
+                </a>
+                <a href="#" onclick="viewHistory()">
+                    <span class="material-icons">history</span> Scan History
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="verify-content">
+            <!-- Scan Options -->
+            <div class="scan-options">
+                <div class="scan-option-card active" onclick="switchScanMode('qr')" id="qrOption">
+                    <span class="material-icons">qr_code_scanner</span>
+                    <h3>Scan QR Code</h3>
+                    <p>Scan product QR code for instant verification</p>
+                </div>
+                
+                <div class="scan-option-card" onclick="switchScanMode('barcode')" id="barcodeOption">
+                    <span class="material-icons">view_module</span>
+                    <h3>Scan Barcode</h3>
+                    <p>Scan product barcode for information</p>
+                </div>
+                
+                <div class="scan-option-card" onclick="switchScanMode('manual')" id="manualOption">
+                    <span class="material-icons">edit</span>
+                    <h3>Enter Code</h3>
+                    <p>Manually enter product code</p>
+                </div>
+            </div>
+
+            <!-- QR/Barcode Scanner Section -->
+            <div class="scanner-section" id="scannerSection">
+                <div class="scanner-container">
+                    <div id="qr-reader" style="display: none;"></div>
+                    <div id="barcode-reader" style="display: none;"></div>
+                    
+                    <!-- Camera Preview -->
+                    <div class="camera-preview-container" id="cameraPreview">
+                        <video id="scannerVideo" autoplay playsinline></video>
+                        <div class="scan-overlay">
+                            <div class="scan-frame">
+                                <div class="scan-line"></div>
+                            </div>
+                            <p class="scan-instruction">Position QR code within the frame</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Scanner Controls -->
+                    <div class="scanner-controls">
+                        <button class="scanner-btn" onclick="toggleFlashlight()" id="flashBtn">
+                            <span class="material-icons">flashlight_on</span>
+                            Flash
+                        </button>
+                        <button class="scanner-btn" onclick="switchCamera()" id="cameraBtn">
+                            <span class="material-icons">cameraswitch</span>
+                            Switch
+                        </button>
+                        <button class="scanner-btn" onclick="stopScanner()">
+                            <span class="material-icons">stop</span>
+                            Stop
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Manual Entry Form -->
+                <div class="manual-entry" id="manualEntry" style="display: none;">
+                    <h3>Enter Product Code</h3>
+                    <p class="code-hint">Enter the 12-digit code found on the product packaging</p>
+                    
+                    <form id="codeForm" onsubmit="verifyManualCode(event)">
+                        <div class="code-input-group">
+                            <input type="text" 
+                                   id="productCode" 
+                                   maxlength="12" 
+                                   placeholder="e.g., AGRI-1234-5678"
+                                   pattern="[A-Za-z0-9-]+"
+                                   required>
+                            <button type="submit" class="verify-code-btn">
+                                <span class="material-icons">verified</span>
+                                Verify
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="code-examples">
+                        <p>Common code formats:</p>
+                        <div class="example-chips">
+                            <span class="chip" onclick="fillExampleCode('AGRI-1234-5678')">AGRI-1234-5678</span>
+                            <span class="chip" onclick="fillExampleCode('FERT-8765-4321')">FERT-8765-4321</span>
+                            <span class="chip" onclick="fillExampleCode('SEED-5555-9999')">SEED-5555-9999</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Information Section (hidden initially) -->
+            <div class="product-info-section" id="productInfoSection" style="display: none;">
+                <!-- Verification Badge -->
+                <div class="verification-badge" id="verificationBadge">
+                    <span class="material-icons verified-icon">verified</span>
+                    <div>
+                        <h3>Product Verified</h3>
+                        <p id="verificationTime">Verified just now</p>
+                    </div>
+                </div>
+
+                <!-- Product Details Card -->
+                <div class="product-details-card">
+                    <div class="product-header">
+                        <img id="productImage" src="https://via.placeholder.com/150x150?text=Product" alt="Product" class="product-image">
+                        <div class="product-title">
+                            <h2 id="productName">Organic Tomato Fertilizer</h2>
+                            <p class="product-brand" id="productBrand">GreenGro</p>
+                            <div class="product-rating">
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star</span>
+                                <span class="material-icons">star_half</span>
+                                <span class="rating-text">4.5 (128 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-metadata">
+                        <div class="metadata-item">
+                            <span class="material-icons">inventory</span>
+                            <div>
+                                <p class="metadata-label">Product Code</p>
+                                <p class="metadata-value" id="productCode">FERT-2024-001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="metadata-item">
+                            <span class="material-icons">calendar_today</span>
+                            <div>
+                                <p class="metadata-label">Manufacture Date</p>
+                                <p class="metadata-value" id="manufactureDate">January 15, 2024</p>
+                            </div>
+                        </div>
+                        
+                        <div class="metadata-item">
+                            <span class="material-icons">hourglass_top</span>
+                            <div>
+                                <p class="metadata-label">Expiry Date</p>
+                                <p class="metadata-value" id="expiryDate">January 15, 2025</p>
+                            </div>
+                        </div>
+                        
+                        <div class="metadata-item">
+                            <span class="material-icons">batch_prediction</span>
+                            <div>
+                                <p class="metadata-label">Batch Number</p>
+                                <p class="metadata-value" id="batchNumber">BATCH-001-2024</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-verification-details">
+                        <h3>Verification Details</h3>
+                        
+                        <div class="verification-grid">
+                            <div class="verification-item verified">
+                                <span class="material-icons">check_circle</span>
+                                <span>Authentic Product</span>
+                            </div>
+                            
+                            <div class="verification-item verified">
+                                <span class="material-icons">check_circle</span>
+                                <span>Registered Brand</span>
+                            </div>
+                            
+                            <div class="verification-item verified">
+                                <span class="material-icons">check_circle</span>
+                                <span>Approved for Use</span>
+                            </div>
+                            
+                            <div class="verification-item warning">
+                                <span class="material-icons">warning</span>
+                                <span>Check Expiry Date</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-specs">
+                        <h3>Product Specifications</h3>
+                        <table class="specs-table">
+                            <tr>
+                                <td>Type</td>
+                                <td id="productType">Organic Fertilizer</td>
+                            </tr>
+                            <tr>
+                                <td>NPK Ratio</td>
+                                <td id="npkRatio">10-10-10</td>
+                            </tr>
+                            <tr>
+                                <td>Weight</td>
+                                <td id="productWeight">25 kg</td>
+                            </tr>
+                            <tr>
+                                <td>Application</td>
+                                <td id="application">Vegetables, Fruits</td>
+                            </tr>
+                            <tr>
+                                <td>Certification</td>
+                                <td id="certification">Organic Certified, ISO 9001</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="product-actions">
+                        <button class="action-btn primary" onclick="addToCart()">
+                            <span class="material-icons">shopping_cart</span>
+                            Add to Cart
+                        </button>
+                        
+                        <button class="action-btn secondary" onclick="findNearbyShops()">
+                            <span class="material-icons">store</span>
+                            Find Nearby Shops
+                        </button>
+                        
+                        <button class="action-btn secondary" onclick="reportIssue()">
+                            <span class="material-icons">flag</span>
+                            Report Issue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Similar Products -->
+                <div class="similar-products">
+                    <h3>Similar Verified Products</h3>
+                    <div class="products-scroll" id="similarProducts">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Scan Again Button -->
+                <button class="scan-again-btn" onclick="resetToScanner()">
+                    <span class="material-icons">qr_code_scanner</span>
+                    Scan Another Product
+                </button>
+            </div>
+
+            <!-- Scan History Section -->
+            <div class="scan-history" id="scanHistory">
+                <h3>Recent Scans</h3>
+                <div class="history-list" id="historyList">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Modal -->
+        <div id="loadingModal" class="loading-modal">
+            <div class="loading-content">
+                <div class="loading-spinner-large"></div>
+                <h3>Verifying Product</h3>
+                <p>Checking authenticity with secure database...</p>
+            </div>
+        </div>
+
+        <!-- Alert Modal for Fake Products -->
+        <div id="alertModal" class="alert-modal">
+            <div class="alert-content warning">
+                <span class="material-icons alert-icon">warning</span>
+                <h2>Warning: Fake Product Detected!</h2>
+                <p id="alertMessage">This product code is not registered in our system. It may be counterfeit.</p>
+                <div class="alert-actions">
+                    <button class="alert-btn primary" onclick="reportFakeProduct()">Report Counterfeit</button>
+                    <button class="alert-btn secondary" onclick="closeAlert()">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script src="/js/verify.js"></script>
+</body>
+</html>
