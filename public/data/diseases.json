@@ -1,0 +1,9 @@
+{
+  "diseases": [
+    { "name": "Early Blight", "crop": "Tomato" },
+    { "name": "Fall Armyworm", "crop": "Maize" },
+    { "name": "Black Sigatoka", "crop": "Banana" },
+    { "name": "Maize Lethal Necrosis", "crop": "Maize" },
+    { "name": "Cassava Mosaic Virus", "crop": "Cassava" }
+  ]
+}

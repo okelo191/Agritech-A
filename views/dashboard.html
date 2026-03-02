@@ -13,7 +13,7 @@
 <body>
     <nav class="main-menu">
         <div class="brand">
-            <img src="/images/logo.png" alt="Agri-Assistant logo">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=80&q=80" alt="Agri-Assistant logo">
             <span>Agri-Assistant</span>
         </div>
 
@@ -38,7 +38,7 @@
         <!-- Side Navigation -->
         <nav class="side-nav">
             <div class="nav-header">
-                <img src="/images/logo.png" alt="Agri-Assistant" class="nav-logo">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=80&q=80" alt="Agri-Assistant" class="nav-logo">
                 <h3>Agri-Assistant</h3>
             </div>
             
@@ -268,7 +268,7 @@
                 
                 <div class="products-grid">
                     <div class="product-card">
-                        <img src="/images/fertilizer.jpg" alt="Fertilizer">
+                        <img src="https://images.unsplash.com/photo-1593529467222-7e6c9fa16433?auto=format&fit=crop&w=400&q=80" alt="Fertilizer">
                         <div class="product-info">
                             <h4>Organic Fertilizer</h4>
                             <p class="price">$3.00/kg</p>
@@ -280,7 +280,7 @@
                     </div>
                     
                     <div class="product-card">
-                        <img src="/images/seeds.jpg" alt="Seeds">
+                        <img src="https://images.unsplash.com/photo-1568041250862-3f23c289e97c?auto=format&fit=crop&w=400&q=80" alt="Seeds">
                         <div class="product-info">
                             <h4>Tomato Seeds (Hybrid)</h4>
                             <p class="price">$2.00/pack</p>
@@ -292,7 +292,7 @@
                     </div>
                     
                     <div class="product-card">
-                        <img src="/images/pesticide.jpg" alt="Pesticide">
+                        <img src="https://images.unsplash.com/photo-1583947582152-fffd545acc3b?auto=format&fit=crop&w=400&q=80" alt="Pesticide">
                         <div class="product-info">
                             <h4>Neem Oil Spray</h4>
                             <p class="price">$5.00/bottle</p>
@@ -302,6 +302,34 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+            
+            <!-- Knowledge Base: languages, diseases, crops -->
+            <div class="knowledge-base-section">
+                <h2>Knowledge Base</h2>
+                <div class="kb-tab-buttons">
+                    <button class="kb-tab-btn active" onclick="switchKbTab('languages')">Languages</button>
+                    <button class="kb-tab-btn" onclick="switchKbTab('diseases')">Diseases</button>
+                    <button class="kb-tab-btn" onclick="switchKbTab('crops')">Crops</button>
+                </div>
+                <div class="kb-tab-content" id="languagesContent">
+                    <table class="data-table" id="langsTable">
+                        <thead><tr><th>Code</th><th>Name</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="kb-tab-content" id="diseasesContent" style="display:none;">
+                    <table class="data-table" id="diseasesTable">
+                        <thead><tr><th>Disease</th><th>Crop</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="kb-tab-content" id="cropsContent" style="display:none;">
+                    <table class="data-table" id="cropsTable">
+                        <thead><tr><th>Crop</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
                 </div>
             </div>
         </main>
@@ -366,5 +394,6 @@
     </div>
 
     <script src="/js/dashboard.js"></script>
+    <script src="/js/ai_data.js"></script>
 </body>
 </html>

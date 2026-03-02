@@ -1,0 +1,14 @@
+{
+  "crops": [
+    { "name": "Tomatoes" },
+    { "name": "Maize" },
+    { "name": "Cassava" },
+    { "name": "Beans" },
+    { "name": "Kale" },
+    { "name": "Cabbage" },
+    { "name": "Onions" },
+    { "name": "Potatoes" },
+    { "name": "Bananas" },
+    { "name": "Coffee" }
+  ]
+}

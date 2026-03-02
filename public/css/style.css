@@ -50,13 +50,13 @@ body::before {
     left: 0;
     width: 100%;
     height: 100%;
-    background: url('https://via.placeholder.com/1920x1080?text=Farm+Background') center/cover no-repeat;
+    background: url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
     opacity: 0.03;
     z-index: -1;
 }
 
 body.dark-theme::before {
-    background: url('https://via.placeholder.com/1920x1080/000000/ffffff?text=Farm+Background') center/cover no-repeat;
+    background: url('https://images.unsplash.com/photo-1501973801540-537f08ccae7b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
 }
 body.dark-theme {
     background: var(--bg-gradient-dark);
@@ -342,3 +342,78 @@ body.dark-theme .main-menu {
     .main-menu ul { gap: 8px; }
     .main-menu .brand span { display: none; }
 }
+
+/* knowledge base tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background: var(--card-bg);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.knowledge-base-section {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.kb-tab-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.kb-tab-btn {
+    padding: 8px 16px;
+    border: none;
+    background: var(--hover-bg);
+    color: var(--text-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.kb-tab-btn.active {
+    background: var(--primary);
+    color: white;
+}
+
+.kb-tab-btn:hover {
+    background: var(--hover-bg);
+    transform: translateY(-2px);
+}
+.data-table th,
+.data-table td {
+    padding: 12px 15px;
+    border: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+}
+.data-table th {
+    background: var(--primary);
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.data-table tr:nth-child(even) { background: var(--hover-bg); }
+.data-table tr:hover { background: var(--hover-bg); }
+
+/* link and button hover effects */
+a a,
+button,
+input[type="button"],
+input[type="submit"] {
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+a:hover,
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    color: var(--accent);
+}
+
+/* marketplace specific hover colored tabs already defined above */

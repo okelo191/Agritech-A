@@ -33,7 +33,7 @@ function displayScanHistory() {
     
     container.innerHTML = scanHistory.slice(0, 5).map(item => `
         <div class="history-item" onclick="loadProductFromHistory('${item.code}')">
-            <img src="${item.image || '/images/product-placeholder.jpg'}" alt="${item.name}">
+            <img src="${item.image || 'https://images.unsplash.com/photo-1506806732259-39c2d0268443?auto=format&fit=crop&w=150&q=80'}" alt="${item.name}">
             <div class="history-item-info">
                 <h4>${item.name}</h4>
                 <p>${item.date} • ${item.code}</p>
@@ -252,7 +252,7 @@ function getProductFromCode(code) {
             code: 'AGRI-1234-5678',
             name: 'Organic Tomato Fertilizer',
             brand: 'GreenGro',
-            image: '/images/fertilizer-product.jpg',
+            image: 'https://images.unsplash.com/photo-1593529467222-7e6c9fa16433?auto=format&fit=crop&w=400&q=80',
             type: 'Organic Fertilizer',
             manufactureDate: '2024-01-15',
             expiryDate: '2025-01-15',
@@ -269,7 +269,7 @@ function getProductFromCode(code) {
             code: 'FERT-8765-4321',
             name: 'Maize Booster Fertilizer',
             brand: 'AgroGrow',
-            image: '/images/maize-fertilizer.jpg',
+            image: 'https://images.unsplash.com/photo-1602513213168-432e0b3b8470?auto=format&fit=crop&w=400&q=80',
             type: 'Chemical Fertilizer',
             manufactureDate: '2024-02-01',
             expiryDate: '2025-02-01',
@@ -286,7 +286,7 @@ function getProductFromCode(code) {
             code: 'SEED-5555-9999',
             name: 'Hybrid Tomato Seeds',
             brand: 'SeedMaster',
-            image: '/images/tomato-seeds.jpg',
+            image: 'https://images.unsplash.com/photo-1568041250862-3f23c289e97c?auto=format&fit=crop&w=400&q=80',
             type: 'Seeds',
             manufactureDate: '2024-01-10',
             expiryDate: '2025-06-10',
@@ -361,7 +361,7 @@ function addToScanHistory(product, verified) {
     const historyItem = {
         code: product.code,
         name: product.name,
-        image: product.image || '/images/product-placeholder.jpg',
+        image: product.image || 'https://images.unsplash.com/photo-1506806732259-39c2d0268443?auto=format&fit=crop&w=150&q=80',
         date: new Date().toLocaleString(),
         verified: verified
     };
@@ -389,17 +389,17 @@ function loadSimilarProducts(type) {
         {
             name: 'Organic Vegetable Fertilizer',
             price: '$22.99',
-            image: '/images/fertilizer2.jpg'
+            image: 'https://images.unsplash.com/photo-1590166409290-7c4911ad5f9f?auto=format&fit=crop&w=400&q=80'
         },
         {
             name: 'Liquid Seaweed Extract',
             price: '$18.50',
-            image: '/images/seaweed.jpg'
+            image: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=400&q=80'
         },
         {
             name: 'Compost Starter',
             price: '$12.99',
-            image: '/images/compost.jpg'
+            image: 'https://images.unsplash.com/photo-1586015550696-2fafd107d3b8?auto=format&fit=crop&w=400&q=80'
         }
     ];
     

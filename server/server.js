@@ -15,7 +15,8 @@ app.get('/', (req, res) => {
 });
 
 app.get('/welcome', (req, res) => {
-    res.sendFile(path.join(__dirname, '../views/welcome.html'));
+    // redirect any welcome requests to dashboard since we now have a single landing page
+    res.redirect('/dashboard');
 });
 
 app.get('/conversation', (req, res) => {
@@ -59,7 +60,7 @@ app.get('/api/nearby-suppliers', (req, res) => {
         {
             id: 1,
             name: "GreenGro Agro Supply",
-            logo: "https://via.placeholder.com/80x80?text=GG",
+            logo: "https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?auto=format&fit=crop&w=80&q=80",
             distance: "2.5 km",
             rating: 4.8,
             verified: true,
@@ -73,7 +74,7 @@ app.get('/api/nearby-suppliers', (req, res) => {
         {
             id: 2,
             name: "Farmers Choice Ltd",
-            logo: "https://via.placeholder.com/80x80?text=FC",
+            logo: "https://images.unsplash.com/photo-1504542983549-28187c34d6fa?auto=format&fit=crop&w=80&q=80",
             distance: "3.8 km",
             rating: 4.6,
             verified: true,

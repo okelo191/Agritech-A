@@ -1,0 +1,14 @@
+{
+  "languages": [
+    { "code": "en", "name": "English" },
+    { "code": "sw", "name": "Kiswahili" },
+    { "code": "yo", "name": "Yorùbá" },
+    { "code": "ha", "name": "Hausa" },
+    { "code": "am", "name": "አማርኛ (Amharic)" },
+    { "code": "zu", "name": "isiZulu" },
+    { "code": "rw", "name": "Kinyarwanda" },
+    { "code": "ig", "name": "Igbo" },
+    { "code": "ff", "name": "Fula" },
+    { "code": "ln", "name": "Lingala" }
+  ]
+}

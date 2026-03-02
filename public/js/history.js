@@ -52,7 +52,7 @@ function loadHistoryData() {
                 id: 'd1',
                 disease: 'Early Blight',
                 crop: 'Tomato',
-                image: '/images/diagnosis1.jpg',
+                image: 'https://images.unsplash.com/photo-1587613756451-9d4f5e0f4f45?auto=format&fit=crop&w=400&q=80',
                 confidence: 85,
                 date: '2024-03-15'
             },
@@ -60,7 +60,7 @@ function loadHistoryData() {
                 id: 'd2',
                 disease: 'Fall Armyworm',
                 crop: 'Maize',
-                image: '/images/diagnosis2.jpg',
+                image: 'https://images.unsplash.com/photo-1525441794165-2b0f1d1cae5d?auto=format&fit=crop&w=400&q=80',
                 confidence: 92,
                 date: '2024-03-14'
             }
@@ -189,7 +189,7 @@ function renderScanHistory() {
         <div class="scan-item">
             <div class="chat-checkbox ${selectedItems.includes(scan.id) ? 'checked' : ''}" 
                  onclick="event.stopPropagation(); toggleSelect('${scan.id}')"></div>
-            <img src="/images/product-placeholder.jpg" alt="${scan.product}" class="scan-image">
+            <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?auto=format&fit=crop&w=150&q=80" alt="${scan.product}" class="scan-image">
             <div class="scan-info">
                 <div class="scan-product">${scan.product}</div>
                 <div class="scan-code">Code: ${scan.code}</div>

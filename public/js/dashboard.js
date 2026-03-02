@@ -240,7 +240,7 @@ setInterval(() => {
         if (Notification.permission === 'granted') {
             new Notification('Agri-Assistant Reminder', {
                 body: 'Time to check your tomato plants!',
-                icon: '/images/logo.png'
+                icon: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=80&q=80'
             });
         }
     }

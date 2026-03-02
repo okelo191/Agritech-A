@@ -167,7 +167,7 @@ function getRandomDiagnosis() {
             preventionTips: 'Practice crop rotation. Ensure good air circulation. Water at base of plants. Mulch to prevent soil splash.',
             products: [
                 { name: 'Organic Neem Oil', price: '$8.99', image: '/images/neem-oil.jpg' },
-                { name: 'Copper Fungicide', price: '$12.99', image: '/images/copper-fungicide.jpg' }
+                { name: 'Copper Fungicide', price: '$12.99', image: 'https://images.unsplash.com/photo-1561484939-866634274dad?auto=format&fit=crop&w=200&q=80' }
             ]
         },
         {
@@ -179,8 +179,8 @@ function getRandomDiagnosis() {
             chemicalTreatment: 'Apply emamectin benzoate or spinetoram. Rotate insecticides to prevent resistance.',
             preventionTips: 'Monitor fields regularly. Use pheromone traps. Plant early to avoid peak pest pressure.',
             products: [
-                { name: 'Neem Extract', price: '$15.99', image: '/images/neem-extract.jpg' },
-                { name: 'Pheromone Traps', price: '$25.00', image: '/images/traps.jpg' }
+                { name: 'Neem Extract', price: '$15.99', image: 'https://images.unsplash.com/photo-1593536546768-0dd9ea8a88d8?auto=format&fit=crop&w=200&q=80' },
+                { name: 'Pheromone Traps', price: '$25.00', image: 'https://images.unsplash.com/photo-1587556524249-8d77d2485e15?auto=format&fit=crop&w=200&q=80' }
             ]
         },
         {
@@ -192,8 +192,8 @@ function getRandomDiagnosis() {
             chemicalTreatment: 'Apply myclobutanil or trifloxystrobin. Ensure thorough coverage of leaves.',
             preventionTips: 'Plant resistant varieties. Ensure good air circulation. Avoid overhead irrigation.',
             products: [
-                { name: 'Sulfur Spray', price: '$10.99', image: '/images/sulfur.jpg' },
-                { name: 'Wettable Sulfur', price: '$9.99', image: '/images/wettable-sulfur.jpg' }
+                { name: 'Sulfur Spray', price: '$10.99', image: 'https://images.unsplash.com/photo-1589953532775-88d2c0d22b11?auto=format&fit=crop&w=200&q=80' },
+                { name: 'Wettable Sulfur', price: '$9.99', image: 'https://images.unsplash.com/photo-1584237954174-b71861e7e01c?auto=format&fit=crop&w=200&q=80' }
             ]
         },
         {
@@ -205,8 +205,8 @@ function getRandomDiagnosis() {
             chemicalTreatment: 'Apply imidacloprid or pyrethroids. Target undersides of leaves.',
             preventionTips: 'Monitor regularly. Use reflective mulches. Avoid excessive nitrogen fertilization.',
             products: [
-                { name: 'Insecticidal Soap', price: '$7.99', image: '/images/soap.jpg' },
-                { name: 'Ladybugs (live)', price: '$12.99', image: '/images/ladybugs.jpg' }
+                { name: 'Insecticidal Soap', price: '$7.99', image: 'https://images.unsplash.com/photo-1583165734269-9a2d90d4a5c1?auto=format&fit=crop&w=200&q=80' },
+                { name: 'Ladybugs (live)', price: '$12.99', image: 'https://images.unsplash.com/photo-1564188054841-ca5f56e1f7bb?auto=format&fit=crop&w=200&q=80' }
             ]
         }
     ];
@@ -227,7 +227,7 @@ function getMockDiagnosis(crop, issue) {
             preventionTips: 'Monitor plants regularly. Avoid over-fertilizing. Plant companion plants like marigolds.',
             products: [
                 { name: 'Organic Neem Oil', price: '$8.99', image: '/images/neem-oil.jpg' },
-                { name: 'Insecticidal Soap', price: '$7.99', image: '/images/soap.jpg' }
+                { name: 'Insecticidal Soap', price: '$7.99', image: 'https://images.unsplash.com/photo-1583165734269-9a2d90d4a5c1?auto=format&fit=crop&w=200&q=80' }
             ]
         }
     };

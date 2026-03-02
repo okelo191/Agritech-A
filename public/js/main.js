@@ -11,8 +11,8 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
         // Store user preference
         localStorage.setItem('preferredLanguage', language);
         
-        // Redirect to welcome screen (we'll create this next)
-        window.location.href = '/welcome';
+        // send user straight to dashboard after login
+        window.location.href = '/dashboard';
     } else {
         alert('Please enter username and password');
     }

@@ -8,76 +8,8 @@
     <link rel="stylesheet" href="/css/welcome.css">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
-<body>
-    <nav class="main-menu">
-        <ul>
-            <li><a href="/welcome"><span class="material-icons">home</span> <i>Home</i></a></li>
-            <li><a href="/dashboard"><span class="material-icons">dashboard</span> <i>Dashboard</i></a></li>
-            <li><a href="/conversation"><span class="material-icons">chat</span> <i>AI</i></a></li>
-            <li><a href="/crop-diagnosis"><span class="material-icons">health_and_safety</span> <i>Diagnosis</i></a></li>
-            <li><a href="/marketplace"><span class="material-icons">store</span> <i>Marketplace</i></a></li>
-            <li><a href="/chat-history"><span class="material-icons">history</span> <i>History</i></a></li>
-            <li><a href="/settings"><span class="material-icons">settings</span> <i>Settings</i></a></li>
-            <li><a href="/verify"><span class="material-icons">qr_code_scanner</span> <i>Verify</i></a></li>
-        </ul>
-        <div class="theme-switcher-inline">
-            <span class="material-icons">light_mode</span>
-            <label>Dark Mode</label>
-            <input type="checkbox" class="theme-toggle" />
-        </div>
-    </nav>
-    <div class="welcome-container">
-        <div class="welcome-header">
-            <img src="/images/logo.png" alt="Agri-Assistant" class="welcome-logo">
-            <h1>Welcome, Farmer!</h1>
-            <p>How would you like to interact today?</p>
-        </div>
-
-        <div class="interaction-options">
-            <div class="option-card" onclick="startTyping()">
-                <span class="material-icons option-icon">keyboard</span>
-                <h3>Type</h3>
-                <p>Type your questions about farming</p>
-            </div>
-
-            <div class="option-card voice-option" onclick="startVoice()">
-                <span class="material-icons option-icon">mic</span>
-                <h3>Voice Command</h3>
-                <p>Speak in your native language</p>
-                <div class="voice-wave" id="voiceWave">
-                    <span></span><span></span><span></span><span></span>
-                </div>
-            </div>
-        </div>
-
-        <div class="recent-activities">
-            <h3>Recent Activities</h3>
-            <div class="activity-list">
-                <div class="activity-item">
-                    <span class="material-icons">agriculture</span>
-                    <div class="activity-details">
-                        <p>Tomato planting plan</p>
-                        <small>2 days ago</small>
-                    </div>
-                </div>
-                <div class="activity-item">
-                    <span class="material-icons">bug_report</span>
-                    <div class="activity-details">
-                        <p>Pest identification - Maize</p>
-                        <small>5 days ago</small>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="language-badge">
-            <span class="material-icons">language</span>
-            <span id="currentLanguage">English</span>
-            <button onclick="changeLanguage()" class="change-lang-btn">Change</button>
-        </div>
-    </div>
-
-    <script src="/js/theme.js"></script>
-    <script src="/js/welcome.js"></script>
+<body class="center-screen">
+    <!-- redirecting to dashboard directly; no menu or page listing -->
+    <script>window.location.href = '/dashboard';</script>
 </body>
 </html>
