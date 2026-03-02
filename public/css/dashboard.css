@@ -3,6 +3,7 @@
     display: flex;
     min-height: 100vh;
     background: #f5f7fa;
+    padding-top: 80px; /* ensure top menu doesn't overlap content */
 }
 
 /* Side Navigation */

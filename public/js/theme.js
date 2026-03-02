@@ -1,5 +1,5 @@
 // theme.js: manage light/dark mode
-(function() {
+document.addEventListener('DOMContentLoaded', function() {
     const toggles = document.querySelectorAll('.theme-toggle');
     const current = localStorage.getItem('theme');
 
@@ -28,4 +28,4 @@
             localStorage.setItem('theme', theme);
         });
     });
-})();
+});
